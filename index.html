@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact List Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+      background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20240104/pngtree-mystic-blackberry-a-textured-design-on-an-abstract-dark-purple-background-image_13879614.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-size: cover;
+    }
+    .container {
+      background: #ffffff;
+      padding: 50px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0px 4px 10px rgba(253, 251, 251, 0.927);
+      margin-top: 100px;
+      align-items: center;
+      justify-content: center;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    input {
+      width: calc(50% - 10px);
+      padding: 10px;
+      margin: 5px 5px 10px 0;
+      border: 1px solid #302e2e;
+      border-radius: 8px;
+      align-items: center;
+      margin-left: 60px;
+      width: 250px;
+      background-color: #d4d9df84;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #255025;
+      color: white;
+      margin-top: 5px;
+            margin-left: 150px;
+
+    }
+    button:hover {
+      background: #8ca18e;
+
+    }
+    .contact {
+      background: #cfcbcbf7;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .contact-info {
+      font-size: 16px;
+    }
+    .actions button {
+      background: #341f4c;
+      margin-left: 5px;
+    }
+    .actions button.delete {
+      background: #642720;
+    }
+    .actions button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📇 Contact List</h2>
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <br><br>
+    <button onclick="addContact()">Add Contact</button>
+
+    <div id="contactList"></div>
+  </div>
+
+  <script>
+    let contacts = [];
+    let editIndex = -1;
+
+    function contcts() {
+      let list = document.getElementById("contactList");
+      list.innerHTML = "";
+
+      contacts.forEach((c, i) => {
+        list.innerHTML += `
+          <div class="contact">
+            <div class="contact-info">${c.name} - ${c.phone}</div>
+            <div class="actions">
+              <button onclick="editContact(${i})">Edit</button>
+              <button class="delete" onclick="deleteContact(${i})">Delete</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function addContact() {
+      let name = document.getElementById("name").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+
+      if (!name || !phone) {
+        alert("Please enter both name and phone number");
+        return;
+      }
+
+      if (editIndex === -1) {
+        contacts.push({ name, phone });
+      } else {
+        contacts[editIndex] = { name, phone };
+        editIndex = -1;
+      }
+
+      document.getElementById("name").value = "";
+      document.getElementById("phone").value = "";
+     contcts();
+    }
+
+    function editContact(index) {
+      document.getElementById("name").value = contacts[index].name;
+      document.getElementById("phone").value = contacts[index].phone;
+      editIndex = index;
+    }
+
+    function deleteContact(index) {
+      contacts.splice(index, 1);
+      contcts();
+    }
+  </script>
+</body>
+</html>
